@@ -14,6 +14,8 @@
 
 ## Суулгах
 
+Apple silicon болон Intel Mac дээр ажиллана.
+
 1. [Releases](../../releases)-ээс `Usgeer.zip` татаад задалж, `Usgeer.app`-ыг **Applications** хавтсанд зөө.
 2. App notarize хийгдээгүй тул эхний удаа **System Settings → Privacy & Security → Open Anyway** дарна.
 3. Services цэсэнд харагдахгүй бол **System Settings → Keyboard → Keyboard Shortcuts → Services → Text** дотор идэвхжүүл.
