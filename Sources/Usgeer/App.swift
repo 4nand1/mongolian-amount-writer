@@ -1,4 +1,5 @@
 import AppKit
+import ServiceManagement
 
 final class App: NSObject, NSApplicationDelegate {
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
@@ -9,6 +10,9 @@ final class App: NSObject, NSApplicationDelegate {
         menu.addItem(withTitle: "Хуулсан дүнг үсгээр болгох", action: #selector(convertClipboard), keyEquivalent: "")
             .target = self
         menu.addItem(.separator())
+        let login = menu.addItem(withTitle: "Mac асахад нээх", action: #selector(toggleLogin), keyEquivalent: "")
+        login.target = self
+        login.state = SMAppService.mainApp.status == .enabled ? .on : .off
         menu.addItem(withTitle: "Гарах", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         item.menu = menu
         NSApp.servicesProvider = self
@@ -26,6 +30,12 @@ final class App: NSObject, NSApplicationDelegate {
         pasteboard.clearContents()
         pasteboard.setString(words, forType: .string)
         return true
+    }
+
+    @objc private func toggleLogin() {
+        let service = SMAppService.mainApp
+        try? service.status == .enabled ? service.unregister() : service.register()
+        item.menu?.items.first { $0.action == #selector(toggleLogin) }?.state = service.status == .enabled ? .on : .off
     }
 
     @objc private func convertClipboard() {
