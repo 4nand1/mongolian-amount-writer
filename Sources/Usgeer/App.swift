@@ -1,0 +1,40 @@
+import AppKit
+
+final class App: NSObject, NSApplicationDelegate {
+    private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        setIcon("textformat.123")
+        let menu = NSMenu()
+        menu.addItem(withTitle: "Хуулсан дүнг үсгээр болгох", action: #selector(convertClipboard), keyEquivalent: "")
+            .target = self
+        menu.addItem(.separator())
+        menu.addItem(withTitle: "Гарах", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        item.menu = menu
+        NSApp.servicesProvider = self
+        NSUpdateDynamicServices()
+    }
+
+    private func setIcon(_ symbol: String) {
+        item.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "Usgeer")
+    }
+
+    /// Replaces the number on the pasteboard with words. Leaves it untouched if it is not a number.
+    @discardableResult
+    static func convert(_ pasteboard: NSPasteboard) -> Bool {
+        guard let text = pasteboard.string(forType: .string), let words = Words.amount(text) else { return false }
+        pasteboard.clearContents()
+        pasteboard.setString(words, forType: .string)
+        return true
+    }
+
+    @objc private func convertClipboard() {
+        setIcon(App.convert(.general) ? "checkmark.circle.fill" : "xmark.circle")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self.setIcon("textformat.123") }
+    }
+
+    /// The Services menu item: macOS swaps the selected text for what we write back.
+    @objc func spell(_ pasteboard: NSPasteboard, userData: String, error: AutoreleasingUnsafeMutablePointer<NSString>) {
+        if !App.convert(pasteboard) { error.pointee = "Сонгосон текст дүн биш байна." }
+    }
+}

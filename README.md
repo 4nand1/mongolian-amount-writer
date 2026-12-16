@@ -1,0 +1,29 @@
+# Usgeer (Үсгээр)
+
+Мөнгөн дүнг монголоор үсгээр бичнэ. Гэрээ, нэхэмжлэх, баримт бичихэд.
+
+`1,250,000` → **Нэг сая хоёр зуун тавин мянган төгрөг**
+
+*Mongolian number-to-words for amounts of money, from any text field on macOS.*
+
+## Хэрэглэх
+
+- Ямар ч app дээр тоогоо **сонгоод** → баруун товч → **Services → Дүнг үсгээр бичих**. Тоо шууд үсгээр солигдоно.
+- Эсвэл тоогоо copy хийгээд menu bar дээрх icon → **Хуулсан дүнг үсгээр болгох** → paste.
+- `1500.50` → «Нэг мянга таван зуун төгрөг тавин мөнгө»
+
+## Суулгах
+
+1. [Releases](../../releases)-ээс `Usgeer.zip` татаад задалж, `Usgeer.app`-ыг **Applications** хавтсанд зөө.
+2. App notarize хийгдээгүй тул эхний удаа **System Settings → Privacy & Security → Open Anyway** дарна.
+3. Services цэсэнд харагдахгүй бол **System Settings → Keyboard → Keyboard Shortcuts → Services → Text** дотор идэвхжүүл.
+
+Эсвэл өөрөө build хийх: `./build.sh`
+
+macOS 13+. Интернэт, нэмэлт зөвшөөрөл шаардахгүй.
+
+## Төлөв
+
+Хөрвүүлэлт `Usgeer --selftest`-ээр шалгагдсан. Services цэс болон menu-г гараар хараахан туршаагүй. Дүрэмд алдаа олбол issue нээнэ үү.
+
+MIT
