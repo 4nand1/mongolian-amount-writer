@@ -31,4 +31,11 @@ macOS 13+. Интернэт, нэмэлт зөвшөөрөл шаардахгү�
 
 Дүрмийг нэг нийтлэгдсэн жишээтэй (1,250,000) тулгасан, бусад тестийн хариуг гараар зохиосон тул хэлний талаас нь бүрэн баталгаажаагүй. Services цэс болон menu-г гараар хараахан туршаагүй. Дүрэмд алдаа олбол issue нээнэ үү.
 
+## More small Mac tools
+
+- [Mixi](https://github.com/4nand1/mixi): per-app volume
+- [TextCrop](https://github.com/4nand1/textcrop): copy text from anywhere on screen
+- [Shahagch](https://github.com/4nand1/shahagch): shrink files to fit an upload limit
+- [Bileg](https://github.com/4nand1/bileg): Mongolian lunar calendar
+
 MIT
