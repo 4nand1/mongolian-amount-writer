@@ -1,41 +1,39 @@
-# Usgeer (Үсгээр)
+# Mongolian Amount Writer (Usgeer)
 
 <img src="icon.png" width="96" alt="Usgeer icon">
 
-Мөнгөн дүнг монголоор үсгээр бичнэ. Гэрээ, нэхэмжлэх, баримт бичихэд.
+Writes amounts of money in Mongolian words, from any text field on macOS. Handy for contracts, invoices and official documents.
 
 `1,250,000` → **Нэг сая хоёр зуун тавин мянган төгрөг**
 
-*Mongolian number-to-words for amounts of money, from any text field on macOS.*
+## Usage
 
-## Хэрэглэх
-
-- Menu bar цэснээс **Mac асахад нээх**-ийг идэвхжүүлж болно
-- Ямар ч app дээр тоогоо **сонгоод** → баруун товч → **Services → Дүнг үсгээр бичих**. Тоо шууд үсгээр солигдоно.
-- Эсвэл тоогоо copy хийгээд menu bar дээрх icon → **Хуулсан дүнг үсгээр болгох** → paste.
+- Enable **Launch at login** from the menu bar menu if you want it always available
+- In any app, **select** the number → right-click → **Services → Дүнг үсгээр бичих** ("Write amount in words"). The number is replaced with the words.
+- Or copy the number, click the menu bar icon → **Хуулсан дүнг үсгээр болгох** ("Convert copied amount") → paste.
 - `1500.50` → «Нэг мянга таван зуун төгрөг тавин мөнгө»
 
-## Суулгах
+## Install
 
-Apple silicon болон Intel-д зориулж build хийсэн. Intel Mac дээр туршаагүй.
+Built for Apple silicon and Intel. Not tested on an Intel Mac.
 
-1. [Releases](../../releases)-ээс `Usgeer.zip` татаад задалж, `Usgeer.app`-ыг **Applications** хавтсанд зөө.
-2. App notarize хийгдээгүй тул эхний удаа **System Settings → Privacy & Security → Open Anyway** дарна.
-3. Services цэсэнд харагдахгүй бол **System Settings → Keyboard → Keyboard Shortcuts → Services → Text** дотор идэвхжүүл.
+1. Download `Usgeer.zip` from [Releases](../../releases), unzip it and move `Usgeer.app` to the **Applications** folder.
+2. The app is not notarized, so the first time go to **System Settings → Privacy & Security → Open Anyway**.
+3. If it does not show up in the Services menu, enable it under **System Settings → Keyboard → Keyboard Shortcuts → Services → Text**.
 
-Эсвэл өөрөө build хийх: `./build.sh`
+Or build it yourself: `./build.sh`
 
-macOS 13+. Интернэт, нэмэлт зөвшөөрөл шаардахгүй.
+macOS 13+. Works offline, no extra permissions needed.
 
-## Төлөв
+## Status
 
-Дүрмийг нэг нийтлэгдсэн жишээтэй (1,250,000) тулгасан, бусад тестийн хариуг гараар зохиосон тул хэлний талаас нь бүрэн баталгаажаагүй. Services цэс болон menu-г гараар хараахан туршаагүй. Дүрэмд алдаа олбол issue нээнэ үү.
+The rules were checked against one published example (1,250,000) and the other test answers were written by hand, so the Mongolian wording is not fully verified. The Services menu and the menu bar menu have not been tested by hand yet. If you find a mistake in the rules, please open an issue.
 
 ## More small Mac tools
 
 - [Mixi](https://github.com/4nand1/mixi): per-app volume
 - [TextCrop](https://github.com/4nand1/textcrop): copy text from anywhere on screen
-- [Shahagch](https://github.com/4nand1/shahagch): shrink files to fit an upload limit
-- [Bileg](https://github.com/4nand1/bileg): Mongolian lunar calendar
+- [File Shrinker](https://github.com/4nand1/file-shrinker): shrink files to fit an upload limit
+- [Mongolian Lunar Calendar](https://github.com/4nand1/mongolian-lunar-calendar): Bileg, the Mongolian lunar calendar
 
 MIT
