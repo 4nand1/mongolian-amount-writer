@@ -8,7 +8,7 @@ Writes amounts of money in Mongolian words, from any text field on macOS. Handy 
 
 ## Usage
 
-- Enable **Launch at login** from the menu bar menu if you want it always available
+- Enable **Open at login** from the menu bar menu if you want it always available
 - In any app, **select** the number → right-click → **Services → Дүнг үсгээр бичих** ("Write amount in words"). The number is replaced with the words.
 - Or copy the number, click the menu bar icon → **Хуулсан дүнг үсгээр болгох** ("Convert copied amount") → paste.
 - `1500.50` → «Нэг мянга таван зуун төгрөг тавин мөнгө»
@@ -37,3 +37,7 @@ The rules were checked against one published example (1,250,000) and the other t
 - [Mongolian Lunar Calendar](https://github.com/4nand1/mongolian-lunar-calendar): Bileg, the Mongolian lunar calendar
 
 MIT
+
+## Design
+
+The rules shared by all these tools: [DESIGN.md](DESIGN.md).
