@@ -1,19 +1,26 @@
 import AppKit
 import ServiceManagement
 
+private func text(_ mn: String, _ en: String) -> String {
+    Locale.preferredLanguages.first?.hasPrefix("mn") == true ? mn : en
+}
+
 final class App: NSObject, NSApplicationDelegate {
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         setIcon("textformat.123")
         let menu = NSMenu()
-        menu.addItem(withTitle: "Хуулсан дүнг үсгээр болгох", action: #selector(convertClipboard), keyEquivalent: "")
-            .target = self
+        menu.addItem(withTitle: text("Хуулсан дүнг үсгээр болгох", "Turn copied number into words"),
+                     action: #selector(convertClipboard), keyEquivalent: "").target = self
+        let hint = menu.addItem(withTitle: text("Эсвэл дүнгээ сонгоод: Services → Usgeer", "Or select a number: Services → Usgeer"),
+                                action: nil, keyEquivalent: "")
+        hint.isEnabled = false
         menu.addItem(.separator())
-        let login = menu.addItem(withTitle: "Mac асахад нээх", action: #selector(toggleLogin), keyEquivalent: "")
+        let login = menu.addItem(withTitle: text("Mac асахад нээх", "Open at login"), action: #selector(toggleLogin), keyEquivalent: "")
         login.target = self
         login.state = SMAppService.mainApp.status == .enabled ? .on : .off
-        menu.addItem(withTitle: "Гарах", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: text("Гарах", "Quit"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         item.menu = menu
         NSApp.servicesProvider = self
         NSUpdateDynamicServices()
