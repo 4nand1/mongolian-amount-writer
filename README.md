@@ -12,6 +12,7 @@ Writes amounts of money in Mongolian words, from any text field on macOS. Handy 
 - In any app, **select** the number → right-click → **Services → Дүнг үсгээр бичих** ("Write amount in words"). The number is replaced with the words.
 - Or copy the number, click the menu bar icon → **Хуулсан дүнг үсгээр болгох** ("Convert copied amount") → paste.
 - `1500.50` → «Нэг мянга таван зуун төгрөг тавин мөнгө»
+- Anything that is not clearly one amount, such as `1,50` or two numbers copied together, is left as it is.
 
 ## Install
 

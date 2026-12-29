@@ -49,16 +49,22 @@ enum Words {
     /// Turns text such as "1,250,000₮" or "1500.50" into a capitalised amount in tögrög.
     /// Returns nil for anything that is not clearly a non-negative amount.
     static func amount(_ text: String) -> String? {
-        var cleaned = text.lowercased()
-        for noise in ["төгрөг", "төг", "₮", ",", "'", " ", "\u{00a0}", "\u{202f}", "\n", "\t"] {
-            cleaned = cleaned.replacingOccurrences(of: noise, with: "")
+        var cleaned = text.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
+        for currency in ["төгрөг", "төг.", "төг", "mnt", "₮"] {
+            if cleaned.hasSuffix(currency) { cleaned = String(cleaned.dropLast(currency.count)) }
+            else if cleaned.hasPrefix(currency) { cleaned = String(cleaned.dropFirst(currency.count)) }
+            else { continue }
+            break
         }
-        let parts = cleaned.split(separator: ".", omittingEmptySubsequences: false)
-        func digits(_ s: Substring) -> Bool { !s.isEmpty && s.allSatisfy { ("0" ... "9").contains($0) } }
-        guard parts.count <= 2, digits(parts[0]), let whole = Int(parts[0]), whole <= largest else { return nil }
+        cleaned = cleaned.trimmingCharacters(in: .whitespaces)
+        // Separators count only between groups of three, always the same one. Otherwise "1,50" would become 150,
+        // and two numbers copied together would become one.
+        let grouped = "^([0-9]+|[1-9][0-9]{0,2}([,'’ \u{00a0}\u{202f}])[0-9]{3}(\\2[0-9]{3})*)(\\.[0-9]{1,2})?$"
+        guard cleaned.range(of: grouped, options: .regularExpression) != nil else { return nil }
+        let parts = cleaned.filter { "0123456789.".contains($0) }.split(separator: ".")
+        guard let whole = Int(parts[0]), whole <= largest else { return nil }
         var mongo = 0
         if parts.count == 2 {
-            guard digits(parts[1]), parts[1].count <= 2 else { return nil }
             mongo = Int(parts[1])! * (parts[1].count == 1 ? 10 : 1)
         }
         var result = spell(whole, followed: true) + " төгрөг"
