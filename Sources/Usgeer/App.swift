@@ -52,6 +52,6 @@ final class App: NSObject, NSApplicationDelegate {
 
     /// The Services menu item: macOS swaps the selected text for what we write back.
     @objc func spell(_ pasteboard: NSPasteboard, userData: String, error: AutoreleasingUnsafeMutablePointer<NSString>) {
-        if !App.convert(pasteboard) { error.pointee = "Сонгосон текст дүн биш байна." }
+        if !App.convert(pasteboard) { error.pointee = text("Сонгосон текст дүн биш байна.", "The selected text is not an amount.") as NSString }
     }
 }
